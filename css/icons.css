@@ -1,0 +1,27 @@
+/* 全站 UI 圖示：用 icons/ 裡的 SVG 當遮罩，顏色跟著文字顏色走 */
+.ic { display: inline-block; width: 1em; height: 1em; vertical-align: -.14em; flex: none;
+  background: currentColor; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat;
+  transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+.ic-ne, .ic-e, .ic-w { -webkit-mask-image: url(../icons/arrow.svg); mask-image: url(../icons/arrow.svg); }
+.ic-e { transform: rotate(45deg); }
+.ic-w { transform: rotate(-135deg); }
+.ic-grid { -webkit-mask-image: url(../icons/grid.svg); mask-image: url(../icons/grid.svg); }
+.ic-link { -webkit-mask-image: url(../icons/link.svg); mask-image: url(../icons/link.svg); }
+.ic-close { -webkit-mask-image: url(../icons/close.svg); mask-image: url(../icons/close.svg); }
+.ic-zoom { -webkit-mask-image: url(../icons/zoom.svg); mask-image: url(../icons/zoom.svg); }
+
+/* 滑過時箭頭往前推一點 */
+a:hover > .ic-e, a:hover > small > .ic-e { transform: rotate(45deg) translateX(3px); }
+a:hover > small > .ic-w { transform: rotate(-135deg) translateX(3px); }
+a:hover > .ic-ne { transform: translate(2px, -2px); }
+.ic-link { margin-right: .4em; width: 1.05em; }
+.v-tools .ic { width: 20px; height: 20px; }
+.v-zoom.on .ic-zoom { transform: rotate(180deg); }
+.pager a small { display: flex; align-items: center; gap: .55em; }
+.pager a + a small { justify-content: flex-end; }
+.ic-play { -webkit-mask-image: url(../icons/play.svg); mask-image: url(../icons/play.svg); margin-right: .45em; }
+
+/* 資訊欄裡的連結：不用底線，靠圖示辨識；滑過時字變深、圖示微微放大 */
+.meta a, .meta a.rel { text-decoration: none; display: inline-flex; align-items: center; transition: color .25s, opacity .25s; }
+.meta a:hover { opacity: .6; }
+.meta a:hover .ic { transform: scale(1.12); }

@@ -181,4 +181,74 @@ section.block > figure:last-of-type { border-bottom-left-radius: var(--r); borde
 }
 
 /* 介紹欄位裡的連結（例如活動影片） */
-.meta a { border-bottom: 1px solid currentColor; }
+
+/* 多張圖並排的格狀區塊（每張各自圓角）：用 --cols 指定欄數，手機版用 --cols-m */
+.tiles { display: grid; grid-template-columns: repeat(var(--cols, 3), 1fr); gap: 16px; align-items: start; }
+.tiles + .tiles, figure + .tiles, .tiles + figure { margin-top: 16px; }
+.tiles figure { margin: 0; }
+.tiles .thumb { overflow: hidden; border-radius: var(--r); }
+.tiles .thumb img { width: 100%; height: auto; display: block; }
+.tiles figcaption { margin-top: 10px; text-align: center; }
+.tiles .span-2 { grid-column: span 2; }
+section.block > .note { margin: -16px 0 24px; font-size: 14px; color: var(--muted); font-family: "Noto Sans TC"; letter-spacing: .04em; }
+@media (max-width: 760px) {
+  .tiles { grid-template-columns: repeat(var(--cols-m, 2), 1fr); gap: 10px; }
+  .tiles + .tiles, figure + .tiles, .tiles + figure { margin-top: 10px; }
+  .tiles .span-2 { grid-column: auto; }
+}
+
+/* ---------- 橫向滑動輪播（同一模板的多個版本） ---------- */
+.slider { position: relative; }
+.slider .slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; border-radius: var(--r); }
+.slider .slides::-webkit-scrollbar { display: none; }
+.slider figure { flex: 0 0 100%; margin: 0; scroll-snap-align: start; }
+.slider figure img { width: 100%; height: auto; display: block; }
+.slider button { position: absolute; top: calc(50% - 10px); transform: translateY(-50%); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer; background: rgba(255,255,255,.85); color: var(--ink); font-size: 16px; box-shadow: 0 2px 12px rgba(0,0,0,.12); transition: opacity .3s; }
+.slider .s-prev { left: 16px; } .slider .s-next { right: 16px; }
+.slider button[disabled] { opacity: 0; pointer-events: none; }
+.s-dots { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
+.s-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--line); cursor: pointer; transition: background .3s, transform .3s; }
+.s-dots i.on { background: var(--ink); transform: scale(1.2); }
+@media (max-width: 760px) { .slider button { display: none; } }
+.slider figure.img-wait { background: none; }
+.slider figure.img-wait::after { display: none; }
+.slider .s-next svg { transform: rotate(45deg); }
+.slider .s-prev svg { transform: rotate(-135deg); }
+.slider button:hover { background: #fff; }
+
+/* 圖說一律壓在圖片左下角；不和其他圖相連的單張大圖四角都圓 */
+.tiles .overlay figcaption { margin: 0; text-align: left; }
+section.block > figure.solo { border-radius: var(--r); }
+
+/* 直式影片小格：捲到畫面內才播放 */
+.clips video { width: 100%; height: auto; aspect-ratio: 9 / 16; display: block; object-fit: cover; background: #e9e7e3; }
+.row-label { margin: 28px 0 12px; font-family: "Noto Sans TC"; font-size: 13px; letter-spacing: .08em; color: var(--muted); }
+section.block > .note + .row-label { margin-top: 0; }
+.row-label + .tiles { margin-top: 0 !important; }
+
+/* 直式影片包框：電腦是一個大預覽框，手機或直式螢幕拿掉底框、直接兩欄 */
+section.block > figure.reel-stage { border-radius: var(--r); background: #e9e7e3; padding: clamp(32px, 5vw, 64px) 0 clamp(56px, 7vw, 88px); }
+.reel-pair { display: flex; justify-content: center; gap: clamp(20px, 4vw, 56px); }
+.reel-pair video { height: min(600px, 66vh); width: auto; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.14); }
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1100px) {
+  section.block > figure.reel-stage { background: none; padding: 0; border-radius: 0; overflow: visible; }
+  .reel-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .reel-pair video { width: 100%; height: auto; border-radius: 10px; box-shadow: none; }
+  .reel-stage figcaption { position: static; margin-top: 12px; font-size: 12px; }
+}
+/* 影片圓角：用外層裁切（瀏覽器直接圓 video 邊緣會有鋸齒），圓角加大、陰影放柔 */
+.reel { border-radius: 22px; overflow: hidden; isolation: isolate; transform: translateZ(0);
+  box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 12px 32px -8px rgba(0,0,0,.18); }
+.reel-pair .reel video { display: block; border-radius: 0; box-shadow: none; }
+@media (max-width: 760px), (orientation: portrait) and (max-width: 1100px) {
+  .reel { border-radius: 14px; box-shadow: none; }
+  .reel-pair .reel video { width: 100%; height: auto; }
+}
+
+/* 作品說明文字：先全站隱藏（文字仍留在各頁 HTML 裡），之後要開回來刪掉這行即可 */
+.intro .desc { display: none; }
+
+/* 作品頁大圖一律分開：每張四角都圓，上下相鄰時留間距（和 .tiles 一致） */
+section.block > figure { border-radius: var(--r); }
+section.block > figure + figure { margin-top: 16px; }
+@media (max-width: 760px) { section.block > figure + figure { margin-top: 10px; } }

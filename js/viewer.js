@@ -15,7 +15,7 @@
   v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true'); v.setAttribute('aria-label', '圖片瀏覽');
   v.innerHTML = `
     <div class="v-bar"><span class="v-count"></span>
-      <div class="v-tools"><button class="v-zoom" aria-label="放大">＋</button><button class="v-close" aria-label="關閉">✕</button></div></div>
+      <div class="v-tools"><button class="v-zoom" aria-label="放大"><i class="ic ic-zoom"></i></button><button class="v-close" aria-label="關閉"><i class="ic ic-close"></i></button></div></div>
     <div class="v-track"></div>
     <div class="v-caption"></div>
     <div class="v-thumbs"></div>`;
@@ -164,13 +164,13 @@
     zoomed = img; tx = (r.left + r.width / 2 - cx) * 1.5; ty = (r.top + r.height / 2 - cy) * 1.5;
     img.classList.add('zoomed', 'anim'); img.style.transform = `translate(${tx}px, ${ty}px) scale(2.5)`;
     setTimeout(() => img.classList.remove('anim'), 360);
-    track.classList.add('locked'); zoomBtn.textContent = '－';
+    track.classList.add('locked'); zoomBtn.classList.add('on'); zoomBtn.setAttribute('aria-label', '縮小');
   }
   function unzoom() {
     if (!zoomed) return;
     zoomed.classList.add('anim'); zoomed.style.transform = '';
     const z = zoomed; setTimeout(() => z.classList.remove('zoomed', 'anim'), 360);
-    zoomed = null; track.classList.remove('locked'); zoomBtn.textContent = '＋';
+    zoomed = null; track.classList.remove('locked'); zoomBtn.classList.remove('on'); zoomBtn.setAttribute('aria-label', '放大');
   }
   zoomBtn.addEventListener('click', () => {
     if (zoomed) { unzoom(); return; }
