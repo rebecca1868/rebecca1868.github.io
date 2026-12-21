@@ -10,7 +10,7 @@
 <style>
 :root{color-scheme:light dark;--or:#ff6a2b;--ori:#e0520f;--ink:#2b221c;--mute:#94857a;--paper:#fffaf6;--card:#ffffff;--line:#f1e4da;--peach:#fff0e6;--f:"Google Sans","Noto Sans TC",system-ui,sans-serif}
 @media (prefers-color-scheme:dark){:root{--ori:#ff9466;--ink:#f5ebe3;--mute:#a89a8f;--paper:#16110e;--card:#201914;--line:#33281f;--peach:#2e2019}}
-:root{--shadow:var(--shadow)}@media (prefers-color-scheme:dark){:root{--shadow:rgba(0,0,0,.45)}}
+:root{--shadow:var(--shadow)}@media (prefers-color-scheme:dark){:root{--shadow:rgba(0,0,0,.45)}.mapt{--mapbg:#3a2619!important;--maprd:#5a3d2b!important;--maprv:#2c1d14!important}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--f);overflow-x:clip}
 h1,h2,p{margin:0}
@@ -45,7 +45,15 @@ button,input{font:inherit;color:inherit}input{font-size:16px}
 .info svg{width:18px;height:18px;fill:none;stroke:var(--or);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .info dd{margin:0;display:grid;gap:1px}
 .info b{font-weight:500;font-size:18px}.info span{font-size:14px;color:var(--mute)}
-.info a{color:var(--ori);font-size:14px;text-decoration:none;margin-top:4px;justify-self:start}
+.info .loc{grid-template-columns:6.5em minmax(0,1fr) auto;align-items:center}
+.info .loc dt{align-self:start}
+.addr{display:grid;gap:1px;color:var(--ink);text-decoration:none;justify-self:start}
+.addr span{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;transition:text-decoration-color .15s}
+.addr:hover span{text-decoration-color:var(--or);color:var(--ori)}
+.mapt{--mapbg:#ffe4d0;--maprd:#ffffff;--maprv:#f8cdb2;display:grid;justify-items:center;gap:4px;text-decoration:none;color:var(--ori);font-size:12px}
+.mapt svg{width:60px;height:60px;border-radius:14px;border:1px solid var(--line);stroke:none;display:block;transition:transform .15s,border-color .15s}
+.mapt:hover svg{transform:scale(1.04);border-color:var(--or)}
+@media(max-width:380px){.info .loc{grid-template-columns:minmax(0,1fr) auto}.info .loc dt{grid-column:1/-1}}
 .note{margin-top:16px;font-size:14px;color:var(--mute)}
 @media(max-width:380px){.info div{grid-template-columns:1fr;gap:4px}}
 .bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:22px}
@@ -62,8 +70,9 @@ button,input{font:inherit;color:inherit}input{font-size:16px}
 <h1 class="big">亞太特會<br><span>樂團練習時間</span></h1>
 <p class="lead">感謝大家一起參與第 44 屆亞太特會的服事！這邊需要確認大家方便的時間，排定練習日期。</p>
 <dl class="info">
-<div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>排練時間</dt><dd><b>19:30–22:00</b><span>1/4–1/22 週一到週五，共練兩次</span></dd></div>
-<div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>排練地點</dt><dd><b>湖光棻館</b><span>臺北市內湖區港墘路 127 巷 27 號 B1</span><a href="https://www.google.com/maps/search/?api=1&query=%E8%87%BA%E5%8C%97%E5%B8%82%E5%85%A7%E6%B9%96%E5%8D%80%E6%B8%AF%E5%A2%98%E8%B7%AF127%E5%B7%B727%E8%99%9F" target="_blank" rel="noopener">在地圖上開啟 →</a></dd></div>
+<div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>排練時間</dt><dd><b>19:30–22:00</b></dd></div>
+<div class="loc"><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>排練地點</dt><dd><a class="addr" href="https://www.google.com/maps/search/?api=1&query=%E8%87%BA%E5%8C%97%E5%B8%82%E5%85%A7%E6%B9%96%E5%8D%80%E6%B8%AF%E5%A2%98%E8%B7%AF127%E5%B7%B727%E8%99%9F" target="_blank" rel="noopener" data-ext><b>湖光棻館</b><span>臺北市內湖區港墘路 127 巷 27 號 B1</span></a></dd>
+<a class="mapt" href="https://www.google.com/maps/search/?api=1&query=%E8%87%BA%E5%8C%97%E5%B8%82%E5%85%A7%E6%B9%96%E5%8D%80%E6%B8%AF%E5%A2%98%E8%B7%AF127%E5%B7%B727%E8%99%9F" target="_blank" rel="noopener" data-ext aria-label="在 Google 地圖開啟湖光棻館"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="var(--mapbg)"/><path d="M-4 44C14 40 22 52 40 46S60 30 70 32" fill="none" stroke="var(--maprv)" stroke-width="9"/><path d="M46 20L70 6M8 70L30 34M-2 56H20" fill="none" stroke="var(--maprd)" stroke-width="3"/><path d="M-2 18H70M22-2V70" fill="none" stroke="var(--maprd)" stroke-width="6"/><path d="M38 41s-9-8-9-15a9 9 0 0 1 18 0c0 7-9 15-9 15z" fill="var(--or)"/><circle cx="38" cy="26" r="3.2" fill="#fff"/></svg><span>開地圖</span></a></div>
 </dl>
 <p class="note">再麻煩各位盡量填寫時間，這邊會盡快整理並回覆，謝謝大家！</p>
 </div></section>
@@ -367,6 +376,7 @@ const UA=navigator.userAgent,IN_LINE=/\bLine\//i.test(UA),IOS=/iPhone|iPad|iPod/
 const ext=u=>u+(u.includes("?")?"&":"?")+"openExternalBrowser=1";
 if(IN_LINE){
   for(const a of document.querySelectorAll('a[href^="'+SONGS+'"]'))a.href=ext(SONGS);
+  for(const a of document.querySelectorAll("a[data-ext]"))a.href=ext(a.getAttribute("href"));
   if(!/openExternalBrowser=1/.test(location.search)){$("lineBar").hidden=false;$("lineOpen").href=ext(location.href.split("#")[0])}
 }
 if(!IOS&&!AND)$("sgSaveL").textContent="加入書籤";
