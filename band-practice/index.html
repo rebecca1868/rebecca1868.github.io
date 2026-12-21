@@ -128,7 +128,7 @@ button,input{font:inherit;color:inherit}input{font-size:16px}
 .nav p.err{color:#d83a1a}
 .go{border:0;border-radius:14px;min-height:50px;padding:0 22px;font-weight:500;font-size:17px;cursor:pointer;background:var(--or);color:#fff;white-space:nowrap}.go:disabled{opacity:.6}
 </style>
-<div class="q"><div class="qh"><em>3</em><h2>哪幾天可以？</h2></div><p class="sub">可複選。整週都不行的話，按該週右邊的「本週不便」。</p>
+<div class="q"><div class="qh"><em>3</em><h2>哪幾天可以？</h2></div><p class="sub">可複選；整週都不行就按「本週不便」。</p>
 <div id="weeks"></div></div>
 
 <div class="q"><div class="qh"><em>4</em><h2>需要幫你備餐嗎？</h2></div><p class="sub">餐點統一準備：選「需要」的話，兩次練團都會幫你備一份。</p>
@@ -212,6 +212,27 @@ th.top b{color:var(--ori)}
 </div>
 <nav class="nav" id="nav"><div class="w"><p id="msg" role="status">填完後按送出</p><button class="go" id="next">送出 →</button></div></nav>
 
+<style>
+@media(max-width:480px){
+.w{padding:0 16px}
+#flow{gap:34px;padding-top:30px}
+.poster{padding:22px 0 28px}
+.big{margin:16px 0 12px}
+.info div{padding:12px 14px}
+.cal{background:none;border:0;border-radius:0;padding:0}
+.calh{padding:2px 0 8px}
+.wkb{padding:12px 0 14px}
+.days{gap:5px}
+.day{min-height:48px;font-size:16px;border-radius:10px}
+.day .c{top:2px;right:4px;font-size:9.5px}
+.nope{min-height:32px;padding:3px 10px 3px 7px;font-size:12.5px}
+.meal{gap:8px}.meal .opt{min-height:94px;padding:14px}
+.sgm{padding:14px 16px;gap:12px}
+.sga>*{font-size:13.5px;gap:5px}
+.nav .w{width:calc(100% - 20px);padding:7px 7px 7px 14px}
+.go{padding:0 18px;min-height:46px}
+}
+</style>
 <script>
 {
 /* ===== 設定 ===== */
