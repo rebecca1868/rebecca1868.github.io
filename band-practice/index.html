@@ -110,7 +110,7 @@ button,input{font:inherit;color:inherit}input{font-size:16px}
 
 <style>
 .cal{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:0 14px}
-.calh{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;text-align:center;font-size:13px;color:var(--mute);padding:12px 0 10px}
+.calh{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center;font-size:13px;color:var(--mute);padding:12px 0 10px}
 .wkb{padding:12px 0 14px;border-top:1px solid var(--line)}
 .wkt{display:flex;align-items:center;gap:8px;margin-bottom:10px;min-height:34px}
 .wkt b{font-weight:500;font-size:15px}.wkt span{color:var(--mute);font-size:13px}
@@ -118,7 +118,7 @@ button,input{font:inherit;color:inherit}input{font-size:16px}
 .nope i{width:16px;height:16px;border-radius:50%;border:1px solid currentColor;flex:none;display:grid;place-items:center;font-style:normal;font-size:10px;line-height:1}
 .nope[aria-pressed=true]{background:var(--peach);border-color:var(--or);color:var(--ori)}
 .nope[aria-pressed=true] i{background:var(--or);border-color:var(--or);color:#fff}
-.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .day{position:relative;border:0;background:var(--peach);border-radius:12px;min-height:50px;font-size:17px;font-weight:500;cursor:pointer;transition:transform .12s,background .15s}
 .day:active{transform:scale(.95)}
 .day[aria-pressed=true]{background:var(--or);color:#fff}
@@ -264,7 +264,7 @@ const ds=d=>"2027-01-"+String(d).padStart(2,"0");
 const md=s=>"1/"+(+s.slice(8));
 const wd=s=>WD[new Date(2027,0,+s.slice(8)).getDay()];
 const fv=s=>"01/"+s.slice(8)+" （"+wd(s)+"）";
-const WEEKS=[[4,8],[11,15],[18,22]].map(([a,b],i)=>({id:"w"+(i+1),name:"第"+"一二三"[i]+"週",days:Array.from({length:b-a+1},(_,k)=>ds(a+k))}));
+const WEEKS=[[4,8],[11,15],[18,22]].map(([a,b],i)=>({id:"w"+(i+1),name:"第"+"一二三"[i]+"週",days:Array.from({length:b-a+1},(_,k)=>ds(a+k)).filter(s=>new Date(2027,0,+s.slice(8)).getDay()!==3)}));
 const ALL=WEEKS.flatMap(w=>w.days);
 const ok=s=>ALL.includes(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -282,7 +282,7 @@ $("inst").onclick=e=>{const b=e.target.closest(".it");if(!b)return;st.inst=b.dat
 const counts=()=>{const c={};for(const r of rows)for(const s of r.dates)c[s]=(c[s]||0)+1;return c};
 function wk(){
   const c=counts();
-  $("weeks").innerHTML=`<div class="cal"><div class="calh" aria-hidden="true"><span>週一</span><span>週二</span><span>週三</span><span>週四</span><span>週五</span></div>`+WEEKS.map(w=>`<div class="wkb${st.skip.has(w.id)?" off":""}" data-w="${w.id}"><div class="wkt"><b>${w.name}</b><span>${md(w.days[0])}–${md(w.days[w.days.length-1])}</span><button type="button" class="nope" data-skip="${w.id}" aria-pressed="${st.skip.has(w.id)}"><i>✓</i><span class="lb">本週不便</span></button></div><div class="days">${w.days.map(s=>`<button type="button" class="day" data-d="${s}" aria-pressed="${st.dates.has(s)}" aria-label="${md(s)} 星期${wd(s)}${c[s]?"，已有"+c[s]+"人":""}">${md(s)}${c[s]?`<i class="c">${c[s]}人</i>`:""}</button>`).join("")}</div></div>`).join("")+`</div>`;
+  $("weeks").innerHTML=`<div class="cal"><div class="calh" aria-hidden="true"><span>週一</span><span>週二</span><span>週四</span><span>週五</span></div>`+WEEKS.map(w=>`<div class="wkb${st.skip.has(w.id)?" off":""}" data-w="${w.id}"><div class="wkt"><b>${w.name}</b><span>${md(w.days[0])}–${md(w.days[w.days.length-1])}</span><button type="button" class="nope" data-skip="${w.id}" aria-pressed="${st.skip.has(w.id)}"><i>✓</i><span class="lb">本週不便</span></button></div><div class="days">${w.days.map(s=>`<button type="button" class="day" data-d="${s}" aria-pressed="${st.dates.has(s)}" aria-label="${md(s)} 星期${wd(s)}${c[s]?"，已有"+c[s]+"人":""}">${md(s)}${c[s]?`<i class="c">${c[s]}人</i>`:""}</button>`).join("")}</div></div>`).join("")+`</div>`;
 }
 $("weeks").onclick=e=>{const b=e.target.closest("button");if(!b)return;
   const w=WEEKS.find(x=>x.id===b.closest(".wkb").dataset.w);
@@ -357,7 +357,7 @@ function render(){
   $("kpi").innerHTML=`<div><b>${n}</b><span>人已回覆</span></div><div><b>${meals}</b><span>份餐・每次練團</span></div><div><b>${top.length?esc(md(top[0])+(top.length>1?" 等 "+top.length+" 天":"")):"—"}</b><span>${max?"最多人可以・"+max+" 人":"最多人可以的日期"}</span></div>`;
   if(!n){$("grid").innerHTML=`<p class="empty">還沒有回覆。</p>`;return}
   const first=s=>WEEKS.some(w=>w.days[0]===s)?"s ":"";
-  const head=`<tr class="wk"><th class="nm"></th>${WEEKS.map(w=>`<th colspan="5">${w.name}</th>`).join("")}</tr><tr><th class="nm">樂手</th>${ALL.map(s=>`<th class="${first(s)}${T.has(s)?"top":""}"><b>${md(s).slice(2)}</b>${wd(s)}</th>`).join("")}</tr>`;
+  const head=`<tr class="wk"><th class="nm"></th>${WEEKS.map(w=>`<th colspan="${w.days.length}">${w.name}</th>`).join("")}</tr><tr><th class="nm">樂手</th>${ALL.map(s=>`<th class="${first(s)}${T.has(s)?"top":""}"><b>${md(s).slice(2)}</b>${wd(s)}</th>`).join("")}</tr>`;
   const body=rows.map(r=>{const d=new Set(r.dates);return `<tr><td class="nm"><b>${esc(r.name)}</b><small>${esc(r.inst)}${r.meal==="yes"?"・備餐":""}</small></td>${ALL.map(s=>`<td class="${first(s)}${d.has(s)?"y":"x"}"></td>`).join("")}</tr>`}).join("");
   const foot=`<tr><td class="nm"><b>可到人數</b></td>${ALL.map(s=>`<td class="${first(s)}${T.has(s)?"top":""}">${c[s]||0}</td>`).join("")}</tr>`;
   $("grid").innerHTML=`<div class="grid"><table><thead>${head}</thead><tbody>${body}</tbody><tfoot>${foot}</tfoot></table></div>`;
