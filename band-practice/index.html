@@ -70,7 +70,7 @@ button,input{font:inherit;color:inherit}input{font-size:16px}
 <h1 class="big">亞太特會<br><span>樂團練習時間</span></h1>
 <p class="lead">感謝大家一起參與第 44 屆亞太特會的服事！這邊需要確認大家方便的時間，排定練習日期。</p>
 <dl class="info">
-<div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>排練時間</dt><dd><b>19:30–22:00</b></dd></div>
+<div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>排練時間</dt><dd><b>平日 19:30–22:00</b><span>週末依場地時段，見下方日期選項</span></dd></div>
 <div class="loc"><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>排練地點</dt><dd><a class="addr" href="https://www.google.com/maps/search/?api=1&query=%E8%87%BA%E5%8C%97%E5%B8%82%E5%85%A7%E6%B9%96%E5%8D%80%E6%B8%AF%E5%A2%98%E8%B7%AF127%E5%B7%B727%E8%99%9F" target="_blank" rel="noopener" data-ext><b>湖光棻館</b><span>臺北市內湖區港墘路 127 巷 27 號 B1</span></a></dd>
 <a class="mapt" href="https://www.google.com/maps/search/?api=1&query=%E8%87%BA%E5%8C%97%E5%B8%82%E5%85%A7%E6%B9%96%E5%8D%80%E6%B8%AF%E5%A2%98%E8%B7%AF127%E5%B7%B727%E8%99%9F" target="_blank" rel="noopener" data-ext aria-label="在 Google 地圖開啟湖光棻館"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="var(--mapbg)"/><path d="M-4 44C14 40 22 52 40 46S60 30 70 32" fill="none" stroke="var(--maprv)" stroke-width="9"/><path d="M46 20L70 6M8 70L30 34M-2 56H20" fill="none" stroke="var(--maprd)" stroke-width="3"/><path d="M-2 18H70M22-2V70" fill="none" stroke="var(--maprd)" stroke-width="6"/><path d="M38 41s-9-8-9-15a9 9 0 0 1 18 0c0 7-9 15-9 15z" fill="var(--or)"/><circle cx="38" cy="26" r="3.2" fill="#fff"/></svg></a></div>
 </dl>
@@ -124,6 +124,23 @@ button,input{font:inherit;color:inherit}input{font-size:16px}
 .day[aria-pressed=true]{background:var(--or);color:#fff}
 .day .c{position:absolute;top:3px;right:6px;font-size:10px;font-style:normal;color:var(--ori);line-height:1.2}
 .day[aria-pressed=true] .c{color:#fff}
+.wkl{font-size:12px;color:var(--mute);margin:10px 0 6px}
+.wke{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.day.grp{position:relative;padding-right:22px}
+.day.grp .chev{position:absolute;right:8px;top:50%;width:14px;height:14px;margin-top:-7px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.6;transition:transform .2s}
+.day.grp.open .chev{transform:rotate(180deg)}
+.day.grp.open{outline:1px solid var(--or);outline-offset:-1px}
+.day.grp.open:not([aria-pressed=true]){background:var(--card)}
+.subp{grid-column:1/-1;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:8px;animation:sdown .18s ease}
+@keyframes sdown{from{opacity:0;transform:translateY(-4px)}}
+.subp p{font-size:12px;color:var(--mute);margin:0}
+.subp>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.day.sub1{min-height:58px}
+.day.slot{min-height:70px;font-size:14px;line-height:1.3;padding:8px 4px;display:grid;place-content:center;gap:1px}
+.day.slot b{font-weight:500;font-size:15px}
+.day.slot small{font-size:12px;color:var(--mute)}
+.day.slot[aria-pressed=true] small{color:#fff}
+.grid th .ex{display:block;font-size:10px;line-height:1.2;color:var(--ori)}
 .wkb.off .day{opacity:.3}
 .meal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .meal .opt{border:1px solid var(--line);background:var(--card);border-radius:16px;min-height:108px;padding:16px;text-align:start;cursor:pointer;display:grid;align-content:space-between;gap:10px;font-size:17px;font-weight:500}
@@ -137,7 +154,7 @@ button,input{font:inherit;color:inherit}input{font-size:16px}
 .nav p.err{color:#d83a1a}
 .go{border:0;border-radius:14px;min-height:50px;padding:0 22px;font-weight:500;font-size:17px;cursor:pointer;background:var(--or);color:#fff;white-space:nowrap}.go:disabled{opacity:.6}
 </style>
-<div class="q"><div class="qh"><em>3</em><h2>哪幾天可以？</h2></div><p class="sub">可複選；整週都不行就按「本週不便」。</p>
+<div class="q"><div class="qh"><em>3</em><h2>哪幾天可以？</h2></div><p class="sub">可複選；整週都不行就按「本週不便」。週末時段的場地不同，請留意地點。</p>
 <div id="weeks"></div></div>
 
 <div class="q"><div class="qh"><em>4</em><h2>需要幫你備餐嗎？</h2></div><p class="sub">餐點統一準備：選「需要」的話，兩次練團都會幫你備一份。</p>
@@ -261,10 +278,21 @@ const INST=["鋼琴/鍵盤","吉他","貝斯","鼓","小號","Vocal","其他"];
 const WD="日一二三四五六";
 const $=id=>document.getElementById(id);
 const ds=d=>"2027-01-"+String(d).padStart(2,"0");
-const md=s=>"1/"+(+s.slice(8));
-const wd=s=>WD[new Date(2027,0,+s.slice(8)).getDay()];
-const fv=s=>"01/"+s.slice(8)+" （"+wd(s)+"）";
-const WEEKS=[[4,8],[11,15],[18,22]].map(([a,b],i)=>({id:"w"+(i+1),name:"第"+"一二三"[i]+"週",days:Array.from({length:b-a+1},(_,k)=>ds(a+k)).filter(s=>new Date(2027,0,+s.slice(8)).getDay()!==3)}));
+const md=s=>"1/"+(+s.slice(8,10));
+const wd=s=>WD[new Date(2027,0,+s.slice(8,10)).getDay()];
+/* 週末場地時段：值要和 Google 表單選項一字不差 */
+const EXT={
+ "2027-01-09@am":{w:"w1",time:"10:00–12:00",venue:"棻館",short:"上午",fv:"01/09 （六）上午"},
+ "2027-01-09@pm":{w:"w1",time:"14:30–18:00",venue:"本堂",short:"下午",fv:"01/09 （六）下午"},
+ "2027-01-10@pm":{w:"w1",time:"14:00–18:00",venue:"棻館",short:"下午",fv:"01/10 （日）"},
+ "2027-01-16@am":{w:"w2",time:"10:00–12:00",venue:"棻館",short:"上午",fv:"01/16 （六）上午"},
+ "2027-01-16@pm":{w:"w2",time:"14:30–18:00",venue:"本堂",short:"下午",fv:"01/16 （六）下午"},
+ "2027-01-17@pm":{w:"w2",time:"16:30–18:00",venue:"本堂",short:"下午",fv:"01/17 （日）"}};
+const isExt=s=>s.includes("@");
+const fv=s=>EXT[s]?EXT[s].fv:"01/"+s.slice(8,10)+" （"+wd(s)+"）";
+const nice=s=>md(s)+(EXT[s]?"（"+wd(s)+"）"+EXT[s].time+" "+EXT[s].venue:"");
+const WEEKS=[[4,8],[11,15],[18,22]].map(([a,b],i)=>({id:"w"+(i+1),name:"第"+"一二三"[i]+"週",days:Array.from({length:b-a+1},(_,k)=>ds(a+k)).filter(s=>new Date(2027,0,+s.slice(8)).getDay()!==3).concat(Object.keys(EXT).filter(k=>EXT[k].w==="w"+(i+1)))}));
+const FV2ID=Object.fromEntries(WEEKS.flatMap(w=>w.days).map(s=>[fv(s),s]));
 const ALL=WEEKS.flatMap(w=>w.days);
 const ok=s=>ALL.includes(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -280,15 +308,30 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("ddp").hidden){d
 $("inst").onclick=e=>{const b=e.target.closest(".it");if(!b)return;st.inst=b.dataset.i;syncInst();dd(false);$("ddb").focus();status()};
 
 const counts=()=>{const c={};for(const r of rows)for(const s of r.dates)c[s]=(c[s]||0)+1;return c};
+const openG=new Set();
+const slotBtn=(s,c,full)=>`<button type="button" class="day slot${full?"":" sub1"}" data-d="${s}" aria-pressed="${st.dates.has(s)}" aria-label="${nice(s)}${c[s]?"，已有"+c[s]+"人":""}">${full?`<b>${md(s)}（${wd(s)}）</b>`:`<b>${EXT[s].short}</b>`}<small>${EXT[s].time}・${EXT[s].venue}</small>${c[s]?`<i class="c">${c[s]}人</i>`:""}</button>`;
+function wkend(w,c){
+  const groups={};for(const s of w.days.filter(isExt))(groups[s.slice(0,10)]=groups[s.slice(0,10)]||[]).push(s);
+  let out="",panels="";
+  for(const [g,ss] of Object.entries(groups)){
+    if(ss.length===1){out+=slotBtn(ss[0],c,true);continue}
+    const sel=ss.filter(s=>st.dates.has(s)),open=openG.has(g),n=ss.reduce((a,s)=>a+(c[s]||0),0);
+    out+=`<button type="button" class="day slot grp${open?" open":""}" data-g="${g}" aria-expanded="${open}" aria-pressed="${sel.length>0}"><b>${md(g)}（${wd(g)}）</b><small>${sel.length?"已選 "+sel.map(s=>EXT[s].short).join("、"):ss.length+" 個時段"}</small><svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button>`;
+    if(open)panels+=`<div class="subp"><p>${md(g)}（${wd(g)}）可選時段</p><div>${ss.map(s=>slotBtn(s,c,false)).join("")}</div></div>`;
+  }
+  return out+panels;
+}
 function wk(){
   const c=counts();
-  $("weeks").innerHTML=`<div class="cal"><div class="calh" aria-hidden="true"><span>週一</span><span>週二</span><span>週四</span><span>週五</span></div>`+WEEKS.map(w=>`<div class="wkb${st.skip.has(w.id)?" off":""}" data-w="${w.id}"><div class="wkt"><b>${w.name}</b><span>${md(w.days[0])}–${md(w.days[w.days.length-1])}</span><button type="button" class="nope" data-skip="${w.id}" aria-pressed="${st.skip.has(w.id)}"><i>✓</i><span class="lb">本週不便</span></button></div><div class="days">${w.days.map(s=>`<button type="button" class="day" data-d="${s}" aria-pressed="${st.dates.has(s)}" aria-label="${md(s)} 星期${wd(s)}${c[s]?"，已有"+c[s]+"人":""}">${md(s)}${c[s]?`<i class="c">${c[s]}人</i>`:""}</button>`).join("")}</div></div>`).join("")+`</div>`;
+  $("weeks").innerHTML=`<div class="cal"><div class="calh" aria-hidden="true"><span>週一</span><span>週二</span><span>週四</span><span>週五</span></div>`+WEEKS.map(w=>`<div class="wkb${st.skip.has(w.id)?" off":""}" data-w="${w.id}"><div class="wkt"><b>${w.name}</b><span>${md(w.days[0])}–${md(w.days.filter(s=>!isExt(s)).pop())}</span><button type="button" class="nope" data-skip="${w.id}" aria-pressed="${st.skip.has(w.id)}"><i>✓</i><span class="lb">本週不便</span></button></div><div class="days">${w.days.filter(s=>!isExt(s)).map(s=>`<button type="button" class="day" data-d="${s}" aria-pressed="${st.dates.has(s)}" aria-label="${md(s)} 星期${wd(s)}${c[s]?"，已有"+c[s]+"人":""}">${md(s)}${c[s]?`<i class="c">${c[s]}人</i>`:""}</button>`).join("")}</div>${w.days.some(isExt)?`<p class="wkl">週末場地時段</p><div class="wke">${wkend(w,c)}</div>`:""}</div>`).join("")+`</div>`;
 }
 $("weeks").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.g){const g=b.dataset.g;openG.has(g)?openG.delete(g):openG.add(g);wk();const nb=document.querySelector(`[data-g="${g}"]`);if(nb)nb.focus();return}
   const w=WEEKS.find(x=>x.id===b.closest(".wkb").dataset.w);
   if(b.dataset.skip){if(st.skip.has(w.id))st.skip.delete(w.id);else{st.skip.add(w.id);w.days.forEach(s=>st.dates.delete(s))}}
   else{const s=b.dataset.d;st.dates.has(s)?st.dates.delete(s):st.dates.add(s);st.skip.delete(w.id)}
   const blk=b.closest(".wkb");blk.classList.toggle("off",st.skip.has(w.id));
+  if(b.dataset.skip||isExt(b.dataset.d||"")){const id=b.dataset.d||b.dataset.skip;wk();const nb=document.querySelector(`[data-d="${id}"],[data-skip="${id}"]`);if(nb)nb.focus();status();return}
   for(const x of blk.querySelectorAll("button"))x.setAttribute("aria-pressed",x.dataset.skip?st.skip.has(x.dataset.skip):st.dates.has(x.dataset.d));
   status()};
 
@@ -322,7 +365,7 @@ $("next").onclick=async()=>{
   try{
     await fetch(FORM,{method:"POST",mode:"no-cors",body:p});
     $("tkName").textContent=$("name").value.trim();
-    $("tkInfo").innerHTML=`<dt>樂器</dt><dd>${esc(st.inst)}</dd>`+WEEKS.map(w=>{const sel=w.days.filter(s=>st.dates.has(s));return `<dt>${w.name}</dt><dd>${sel.length?esc(sel.map(md).join("、")):"不便參與"}</dd>`}).join("")+`<dt>備餐</dt><dd>${st.meal==="yes"?"需要":"不需要"}</dd>`;
+    $("tkInfo").innerHTML=`<dt>樂器</dt><dd>${esc(st.inst)}</dd>`+WEEKS.map(w=>{const sel=w.days.filter(s=>st.dates.has(s));return `<dt>${w.name}</dt><dd>${sel.length?esc(sel.map(nice).join("、")):"不便參與"}</dd>`}).join("")+`<dt>備餐</dt><dd>${st.meal==="yes"?"需要":"不需要"}</dd>`;
     for(const el of document.querySelectorAll("#flow > :not(#done):not(#songs)"))el.hidden=true;
     $("done").hidden=false;$("nav").hidden=true;$("done").scrollIntoView({block:"start"});
     if(SHEET_CSV)setTimeout(load,4000);
@@ -343,7 +386,7 @@ async function load(){
       const name=(c[iN]||"").trim(),meal=(c[iM]||"").trim();
       if(!name||!meal)continue;
       const dates=new Set();
-      c.forEach((v,i)=>{if(i!==iN&&i!==iI&&i!==iM)for(const m of String(v).matchAll(/01\/(\d\d)/g)){const s="2027-01-"+m[1];if(ok(s))dates.add(s)}});
+      c.forEach((v,i)=>{if(i!==iN&&i!==iI&&i!==iM)for(const part of String(v).split(/,\s*/)){const t=part.trim();if(FV2ID[t]){dates.add(FV2ID[t]);continue}const m=t.match(/^01\/(\d\d) （.）$/);if(m){const s="2027-01-"+m[1];if(ok(s))dates.add(s)}}});
       by.set(name,{name,inst:(c[iI]||"").trim(),meal:meal.startsWith("需要")?"yes":"no",dates:[...dates]});
     }
     rows=[...by.values()];$("rstat").textContent="資料來自 Google 試算表，約每 5 分鐘更新；同名只算最後一次。";
@@ -357,7 +400,7 @@ function render(){
   $("kpi").innerHTML=`<div><b>${n}</b><span>人已回覆</span></div><div><b>${meals}</b><span>份餐・每次練團</span></div><div><b>${top.length?esc(md(top[0])+(top.length>1?" 等 "+top.length+" 天":"")):"—"}</b><span>${max?"最多人可以・"+max+" 人":"最多人可以的日期"}</span></div>`;
   if(!n){$("grid").innerHTML=`<p class="empty">還沒有回覆。</p>`;return}
   const first=s=>WEEKS.some(w=>w.days[0]===s)?"s ":"";
-  const head=`<tr class="wk"><th class="nm"></th>${WEEKS.map(w=>`<th colspan="${w.days.length}">${w.name}</th>`).join("")}</tr><tr><th class="nm">樂手</th>${ALL.map(s=>`<th class="${first(s)}${T.has(s)?"top":""}"><b>${md(s).slice(2)}</b>${wd(s)}</th>`).join("")}</tr>`;
+  const head=`<tr class="wk"><th class="nm"></th>${WEEKS.map(w=>`<th colspan="${w.days.length}">${w.name}</th>`).join("")}</tr><tr><th class="nm">樂手</th>${ALL.map(s=>`<th class="${first(s)}${T.has(s)?"top":""}"><b>${md(s).slice(2)}</b>${wd(s)}${EXT[s]?`<small class="ex">${EXT[s].short}<br>${EXT[s].venue}</small>`:""}</th>`).join("")}</tr>`;
   const body=rows.map(r=>{const d=new Set(r.dates);return `<tr><td class="nm"><b>${esc(r.name)}</b><small>${esc(r.inst)}${r.meal==="yes"?"・備餐":""}</small></td>${ALL.map(s=>`<td class="${first(s)}${d.has(s)?"y":"x"}"></td>`).join("")}</tr>`}).join("");
   const foot=`<tr><td class="nm"><b>可到人數</b></td>${ALL.map(s=>`<td class="${first(s)}${T.has(s)?"top":""}">${c[s]||0}</td>`).join("")}</tr>`;
   $("grid").innerHTML=`<div class="grid"><table><thead>${head}</thead><tbody>${body}</tbody><tfoot>${foot}</tfoot></table></div>`;
